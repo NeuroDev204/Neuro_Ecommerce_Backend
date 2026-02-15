@@ -1,0 +1,68 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api/v1
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${EMAIL_USERNAME}
+    password: ${EMAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          ssl:
+            trust: smtp.gmail.com
+    default-encoding: UTF-8
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: "${GOOGLE_CLIENT_ID}"
+            client-secret: "${GOOGLE_CLIENT_SECRET}"
+            scope: openid,profile,email
+            redirect-uri: "${GOOGLE_REDIRECT_URI}"
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 100MB
+      max-request-size: 200MB
+
+jwt:
+  signerKey: "${SIGNER_KEY}"
+  valid-duration: 3600 # in second
+  refreshable-duration: 360000 #second
+
+payment:
+  vnPay:
+    url: ${VNP_URL}
+    tmnCode: ${VNP_TMNCODE}
+    secretKey: ${VNP_HASHSECRET}
+    returnUrl: "http://localhost:8080/api/v1/payments/vn-pay-callback"
+    version: 2.1.0
+    command: pay
+    order_type: other
+
+    
+allowed: "${ALLOWED_ORIGIN}"
+
+log:
+  retentionDays: 30

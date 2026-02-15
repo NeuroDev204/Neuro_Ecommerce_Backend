@@ -1,0 +1,22 @@
+package com.neuro.enums;
+
+public enum DiscountType {
+    PERCENTAGE,
+    FIXED_AMOUNT,
+    BUY_ONE_GET_ONE,
+    FREE_SHIPPING,
+    SEASONAL,
+    LOYALTY,
+    CLEARANCE,
+    STUDENT,
+    SENIOR,
+    MILITARY,
+    REFERRAL,
+    BULK_PURCHASE,
+    PROMOTIONAL,
+    FLASH_SALE,
+    MEMBER_EXCLUSIVE,
+    NEW_CUSTOMER,
+    REWARD_POINTS,
+    COUPON_CODE,
+}
